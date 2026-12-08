@@ -24,9 +24,10 @@ const { title, image, intro, eyebrow, position = '50% 50%', size = 'm' } = Astro
     src={image.src}
     alt=""
     class="hero__bg"
-    widths={[640, 960, 1200]}
+    widths={[800, 1200]}
     sizes="100vw"
     formats={['avif', 'webp']} fallbackFormat="webp"
+    quality={85}
     loading="eager"
     fetchpriority="high"
     style={`object-position: ${position}`}

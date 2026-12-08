@@ -31,7 +31,7 @@ const schema = {
   </PageHero>
 
   <section class="section">
-    <div class="container split">
+    <div class="container split split--media">
       <div class="stack">
         <h2>Elst Bouwwerken BV</h2>
         <p>We zijn een bouwbedrijf gevestigd in Essen, het uiterste noorden van Antwerpen.</p>
@@ -47,16 +47,16 @@ const schema = {
   </section>
 
   <section class="statement">
-    <Picture src={fotos.bouwterrein.src} alt="" class="statement__bg" widths={[640, 960, 1200]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+    <Picture src={fotos.bouwterrein.src} alt="" class="statement__bg" widths={[800, 1200]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" quality={85} />
     <div class="container stack statement__inner">
-      <Picture src={fotos.gevelDonker.src} alt={fotos.gevelDonker.alt} class="statement__round" widths={[96, 192]} sizes="96px" formats={['avif', 'webp']} fallbackFormat="webp" />
+      <Picture src={fotos.gevelDonker.src} alt={fotos.gevelDonker.alt} class="statement__round" widths={[96, 192]} sizes="96px" formats={['avif', 'webp']} fallbackFormat="webp" quality={85} />
       <h2>Wij bouwen op traditionele wijze, en zijn tevens gespecialiseerd in het gieten van betonnen trappen en kelders.</h2>
       <p>Onze projecten gaan van het renoveren van een woning, tot het optrekken van appartementsgebouwen.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container split">
+    <div class="container split split--media">
       <div class="stack">
         <p><span class="tag">Uw droomhuis</span></p>
         <h2>Particulieren</h2>
@@ -69,7 +69,7 @@ const schema = {
   </section>
 
   <section class="section section--alt">
-    <div class="container split split--reverse">
+    <div class="container split split--media split--reverse">
       <div class="stack">
         <p><span class="tag">Projecten</span></p>
         <h2>Ontwikkelaars</h2>

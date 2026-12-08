@@ -1,6 +1,6 @@
 ---
 /**
- * Vier werffoto's in twee verspringende kolommen (zoals op de vorige site).
+ * Vier werffoto's in twee verspringende kolommen, in hun eigen verhouding (3:2, niet bijgesneden).
  */
 import { Picture } from 'astro:assets';
 import type { Foto } from '../../lib/fotos';
@@ -14,12 +14,20 @@ const { images } = Astro.props;
 
 <div class="mosaic">
   {images.map((img) => (
-    <Picture src={img.src} alt={img.alt} widths={[320, 480, 640]} sizes="(max-width: 900px) 45vw, 300px" formats={['avif', 'webp']} fallbackFormat="webp" />
+    <Picture
+      src={img.src}
+      alt={img.alt}
+      widths={[480, 720, 960, 1200]}
+      sizes="(max-width: 900px) 46vw, 400px"
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      quality={85}
+    />
   ))}
 </div>
 
 <style>
   .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-s); align-items: start; }
-  .mosaic :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-m); }
+  .mosaic :global(img) { width: 100%; height: auto; border-radius: var(--radius-m); }
   .mosaic :global(picture:nth-child(even)) { margin-top: var(--space-l); }
 </style>

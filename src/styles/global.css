@@ -92,3 +92,8 @@ a:hover { color: var(--color-accent); }
 /* Twee kolommen: tekst + beeld, op gsm onder elkaar */
 .split { display: grid; gap: var(--space-xl); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 @media (min-width: 800px) { .split--reverse > :first-child { order: 2; } }
+/* Bij tekst + foto's krijgt de fotokolom meer ruimte */
+@media (min-width: 900px) {
+  .split--media { grid-template-columns: 5fr 7fr; }
+  .split--media.split--reverse { grid-template-columns: 7fr 5fr; }
+}
