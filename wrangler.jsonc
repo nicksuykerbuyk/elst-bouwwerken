@@ -12,9 +12,6 @@
 	"observability": {
 		"enabled": true
 	},
-	// Per klant, eens de site live mag:
-	// "routes": [
-	//   { "pattern": "klant.be", "custom_domain": true },
-	//   { "pattern": "www.klant.be", "custom_domain": true }
-	// ]
+	// Live sinds 8 december 2026. www wordt via een redirect-regel in Cloudflare doorgestuurd naar het hoofddomein.
+	"routes": [{ "pattern": "elstbouwwerken.be", "custom_domain": true }]
 }
