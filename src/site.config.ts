@@ -44,37 +44,6 @@ export const site = {
     linkedin: '',
   },
 
-  /** Contactformulier */
-  form: {
-    /** Waar de aanvragen naartoe gaan */
-    to: 'info@elstbouwwerken.be',
-    /**
-     * Hoe de mail verstuurd wordt:
-     * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
-     * - 'brevo': via Brevo. API-sleutel = Secret BREVO_API_KEY.
-     */
-    provider: 'smtp' as 'smtp' | 'brevo',
-    /**
-     * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
-     * Bij brevo: een geverifieerde afzender in Brevo.
-     */
-    from: { email: 'info@elstbouwwerken.be', name: 'Website Elst Bouwwerken' },
-    smtp: {
-      /** Mail van Elst Bouwwerken staat bij Microsoft 365 (MX = outlook.com). SMTP AUTH moet aan staan voor deze mailbox. */
-      host: 'smtp.office365.com',
-      /** 465 = TLS, 587 = STARTTLS (Microsoft 365 gebruikt 587) */
-      port: 587,
-      username: 'info@elstbouwwerken.be',
-      /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
-      providerName: 'Microsoft 365',
-    },
-    /**
-     * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
-     * die altijd slaagt: vervangen door de echte sleutel per site.
-     */
-    turnstileSiteKey: '0x4AAAAAAGl8n5zwKu3Z6lvC',
-  },
-
   /**
    * Google Analytics 4. Leeg = geen tracking en geen cookiebanner.
    * Ingevuld = cookiebanner verschijnt, GA laadt pas na toestemming.
@@ -90,8 +59,6 @@ export const site = {
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
     updated: '2026-12-08',
-    /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
-    retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */
     extraProcessors: [] as { name: string; purpose: string; url: string }[],
   },

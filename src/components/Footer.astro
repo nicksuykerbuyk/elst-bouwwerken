@@ -5,6 +5,7 @@ import logo from '../assets/logo-elst-bouwwerken-groot.png';
 
 const { contact } = site;
 const year = new Date().getFullYear();
+const onContact = Astro.url.pathname.startsWith('/contact');
 const tel = contact.phone.replace(/[^+\d]/g, '');
 const address = `${contact.address.street}, ${contact.address.postalCode} ${contact.address.city}`;
 ---
@@ -17,7 +18,7 @@ const address = `${contact.address.street}, ${contact.address.postalCode} ${cont
         {contact.phone && <li><a href={`tel:${tel}`}>{contact.phone}</a></li>}
         {contact.address.street && <li><span>{address}</span></li>}
       </ul>
-      <a class="btn btn--light" href="/contact/">Contact opnemen</a>
+      {!onContact && <a class="btn btn--light" href="/contact/">Contact opnemen</a>}
     </div>
   </div>
 

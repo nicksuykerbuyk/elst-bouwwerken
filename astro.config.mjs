@@ -8,7 +8,7 @@ export default defineConfig({
   // Commit van deze build (Cloudflare Workers Builds), zichtbaar op /build.txt voor de automatische klikronde.
   vite: { define: { __BUILD_ID__: JSON.stringify(process.env.WORKERS_CI_COMMIT_SHA ?? 'lokaal') } },
   site: site.url,
-  // Pagina's worden vooraf als HTML gebouwd; enkel /api/contact draait als Worker.
+  // Alle pagina's worden vooraf als HTML gebouwd (deze site heeft geen contactformulier).
   output: 'static',
   // Geen sessies nodig (scheelt een KV-namespace per site).
   session: false,
@@ -19,7 +19,7 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   integrations: [
     sitemap({
-      filter: (page) => !['/bedankt/', '/privacy/', '/404/'].some((p) => page.endsWith(p)),
+      filter: (page) => !['/privacy/', '/404/'].some((p) => page.endsWith(p)),
     }),
   ],
 
