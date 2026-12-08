@@ -1,0 +1,28 @@
+name: Assets ophalen (eenmalig)
+on:
+  push:
+    branches: [assets-ophalen]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Download
+        run: |
+          mkdir -p _import
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          B=https://elstbouwwerken.be/wp-content/uploads/2024/01
+          for f in Logo-Elst-Bouwwerken.png Logo-Elst-Bouwwerken-g.png Logo-Elst-Bouwwerken-klein.png cropped-Logo-Elst-Bouwwerken.png \
+            $(for n in 2 5 8 12 14 17 18 23 27 30 33 34 36 38 41 42 43; do echo Elst-Bouwwerken-Huis-bouwen-in-Antwerpen-$n.webp; done); do
+            curl -sSfL -A "$UA" -o "_import/$f" "$B/$f" || curl -sSfL -A "$UA" -o "_import/$f" "https://cdn-elst-bouwwerken.b-cdn.net/wp-content/uploads/2024/01/$f" || echo "MISLUKT $f"
+          done
+          ls -la _import
+          file _import/* | head -40
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add _import
+          git commit -m "Assets van oude site" && git push
