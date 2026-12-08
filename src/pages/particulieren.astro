@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PhotoMosaic from '../components/sections/PhotoMosaic.astro';
+import { fotos } from '../lib/fotos';
+---
+
+<BaseLayout
+  title="Particulieren – je droomwoning op maat"
+  description="Elst Bouwwerken bouwt jouw droomwoning op maat van je wensen en budget: alle ruwbouwwerken van (gegoten) kelder tot dak, ook betonnen trappen."
+>
+  <PageHero title="Particulieren" image={fotos.welfselPlaatsen} />
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p><span class="tag">Particulieren</span></p>
+        <h2>Projecten voor particulieren</h2>
+        <p>ELST BOUWWERKEN bouwt jouw droomwoning op maat van je wensen en budget, welke stijl ook.</p>
+        <p>
+          Alle ruwbouwwerken van (gegoten) kelder tot dak worden door ons zelf uitgevoerd. Het plaatsen van een betonnen
+          trap in je ruwbouwwoning behoort ook tot de mogelijkheden.
+        </p>
+        <p>We metselen traditioneel, voor een modernere woning werken we ook met dunbedmortel of verlijmen we de gevelstenen.</p>
+        <p><a class="btn btn--primary" href="/contact/">Contact</a></p>
+      </div>
+      <PhotoMosaic images={[fotos.betonmolen, fotos.welfselMetselwerk, fotos.metselen, fotos.gevelRood]} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container split split--reverse">
+      <div class="stack">
+        <p><span class="tag">Hoogste kwaliteit</span></p>
+        <h2>Jarenlange ervaring</h2>
+        <p>Bij ELST BOUWWERKEN weten we wat belangrijk is.</p>
+        <p>Je kan rekenen op het gebruik van kwalitatieve materialen en we zijn goed uitgerust met modern apparatuur.</p>
+        <p>Uiteraard wordt er steeds gebouwd volgens de hedendaagse normen en wetgevingen.</p>
+        <p>
+          Met een meewerkende zaakvoerder die zelf elke werfbespreking bijwoont, ben je zeker dat je een leven lang plezier
+          zal beleven aan je nieuwe thuis.
+        </p>
+        <p><a class="btn btn--primary" href="/contact/">Contact</a></p>
+      </div>
+      <PhotoMosaic images={[fotos.funderingsplaat, fotos.betonblokken, fotos.bouwterrein, fotos.gevelDonker]} />
+    </div>
+  </section>
+</BaseLayout>
+

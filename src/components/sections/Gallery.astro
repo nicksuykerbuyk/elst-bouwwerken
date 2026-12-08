@@ -7,17 +7,19 @@ import type { ImageMetadata } from 'astro';
 
 interface Props {
   images: { src: ImageMetadata; alt: string }[];
+  /** Aantal kolommen op desktop (standaard 4) */
+  columns?: number;
 }
 
-const { images } = Astro.props;
+const { images, columns } = Astro.props;
 const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 1200, format: 'webp' })));
 ---
 
-<ul class="gallery">
+<ul class="gallery" style={columns ? `--gallery-cols: ${columns}` : undefined}>
   {images.map((img, i) => (
     <li>
       <a href={large[i].src} data-gallery-item data-alt={img.alt}>
-        <Picture src={img.src} alt={img.alt} widths={[300, 480, 640]} sizes="(max-width: 600px) 50vw, 280px" formats={['avif', 'webp']} />
+        <Picture src={img.src} alt={img.alt} widths={[300, 480, 640]} sizes="(max-width: 600px) 50vw, (max-width: 1200px) 40vw, 300px" formats={['avif', 'webp']} fallbackFormat="webp" />
       </a>
     </li>
   ))}
@@ -91,7 +93,7 @@ const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 
 </script>
 
 <style>
-  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(var(--gallery-cols, 4), minmax(0, 1fr)); }
   @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .gallery a { display: block; aspect-ratio: 5 / 4; border-radius: var(--radius-m); overflow: hidden; }
   .gallery picture { display: block; height: 100%; }

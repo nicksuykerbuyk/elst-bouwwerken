@@ -9,23 +9,28 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  /* Bordeaux uit het logo, rood als accent, bijna-zwart voor de footer (zoals de vorige site) */
+  --color-primary: #5a2936;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #b81f1f;
   --color-accent-contrast: #ffffff;
+  --color-dark: #1a1919;
+  --color-dark-contrast: #ffffff;
+  --color-overlay: rgb(23 23 23 / 0.55);
   --color-text: #1b1b1b;
   --color-text-muted: #5c5c5c;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #f5f4f3;
+  --color-border: #e5e5e5;
+  --color-tag: #e4e1df;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
   /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
-  --font-weight-heading: 700;
+  --font-heading: var(--font-brand-heading);
+  --font-weight-heading: 500;
   --line-height-body: 1.6;
   --line-height-heading: 1.15;
 
@@ -49,7 +54,7 @@
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  --radius-button: 999px;
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
@@ -57,5 +62,5 @@
   --container-width: 1200px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 84px;
 }

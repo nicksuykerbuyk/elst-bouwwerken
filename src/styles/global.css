@@ -80,3 +80,15 @@ a:hover { color: var(--color-accent); }
 }
 .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--color-bg); padding: 0.5rem 1rem; }
 .skip-link:focus { top: 1rem; }
+
+/* Elst Bouwwerken: lichte knop op donkere vlakken, grijs labeltje boven titels (zoals de vorige site) */
+.btn--light { background: var(--color-bg); color: var(--color-primary); }
+.btn--light:hover { background: var(--color-dark); color: var(--color-dark-contrast); }
+.tag {
+  display: inline-block; padding: 0.35em 1em; border-radius: 999px;
+  background: var(--color-tag); color: var(--color-text);
+  font-size: var(--text-s); font-weight: 500; letter-spacing: 0.04em;
+}
+/* Twee kolommen: tekst + beeld, op gsm onder elkaar */
+.split { display: grid; gap: var(--space-xl); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+@media (min-width: 800px) { .split--reverse > :first-child { order: 2; } }

@@ -36,18 +36,28 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
+      // Poppins voor de lopende tekst (zoals op de vorige site), lokaal uit @fontsource/poppins.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Poppins',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
+          { weight: 400, style: 'normal', src: ['./node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2'] },
+          { weight: 500, style: 'normal', src: ['./node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2'] },
+          { weight: 600, style: 'normal', src: ['./node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2'] },
+        ],
+      },
+    },
+    {
+      // Lora voor de titels, lokaal uit @fontsource-variable/lora.
+      provider: fontProviders.local(),
+      name: 'Lora',
+      cssVariable: '--font-brand-heading',
+      fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [
+          { weight: '400 700', style: 'normal', src: ['./node_modules/@fontsource-variable/lora/files/lora-latin-wght-normal.woff2'] },
         ],
       },
     },

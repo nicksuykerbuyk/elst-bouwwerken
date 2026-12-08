@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { fotos } from '../lib/fotos';
+import { site } from '../site.config';
+
+const { contact } = site;
+---
+
+<BaseLayout
+  title="Contact opnemen"
+  description="Heb je een vraag of wil je een vrijblijvende offerte? Bel of stuur Elst Bouwwerken in Essen een berichtje."
+>
+  <PageHero
+    title="Contact opnemen"
+    image={fotos.wapeningWerf}
+    intro="Heb je een vraag, of kunnen wij je ergens mee helpen? Bel of stuur ons een berichtje, we geven je de nodige informatie of een vrijblijvende offerte."
+  />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="contact__cards">
+        <div class="contact__card stack">
+          <h2>{site.name} BV</h2>
+          <p>{contact.address.street}<br />{contact.address.postalCode} {contact.address.city}</p>
+        </div>
+        <div class="contact__card stack">
+          <h2>Contactgegevens</h2>
+          <p>
+            <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a><br />
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </p>
+        </div>
+        <div class="contact__card stack">
+          <h2>Bedrijfsgegevens</h2>
+          <p>Btw {contact.vat}</p>
+        </div>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; gap: var(--space-xl); align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .contact__cards { display: grid; gap: var(--space-m); }
+  .contact__card { --stack-space: var(--space-xs); padding: var(--space-m); border-radius: var(--radius-l); background: var(--color-bg-alt); }
+  .contact__card h2 { font-size: var(--text-l); }
+  .contact__card a { color: var(--color-text); }
+  @media (min-width: 900px) { .contact { grid-template-columns: 2fr 3fr; } }
+</style>

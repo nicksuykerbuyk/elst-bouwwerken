@@ -1,20 +1,95 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PhotoMosaic from '../components/sections/PhotoMosaic.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import { fotos } from '../lib/fotos';
+import { site } from '../site.config';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'GeneralContractor',
+  name: `${site.name} BV`,
+  url: site.url,
+  telephone: site.contact.phone,
+  email: site.contact.email,
+  vatID: site.contact.vat,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.contact.address.street,
+    postalCode: site.contact.address.postalCode,
+    addressLocality: site.contact.address.city,
+    addressCountry: site.contact.address.country,
+  },
+};
 ---
 
-<BaseLayout noindex>
+<BaseLayout title="Elst Bouwwerken BV – Bouwen doen we met passie" schema={schema}>
+  <PageHero size="l" title="Elst Bouwwerken BV" eyebrow="Bouwen doen we met passie" image={fotos.wapeningWerf} position="50% 10%">
+    <p class="home-hero__tagline">Bescheiden in omvang, groots in ons vakgebied</p>
+  </PageHero>
+
   <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+    <div class="container split">
+      <div class="stack">
+        <h2>Elst Bouwwerken BV</h2>
+        <p>We zijn een bouwbedrijf gevestigd in Essen, het uiterste noorden van Antwerpen.</p>
+        <p>
+          De zaakvoerder heeft tientallen jaren ervaring in de ruwbouwsector. Meer nog, hij staat elke dag mee op de werf
+          en zorgt ervoor dat uw project <strong>met de meeste zorg en kwaliteit</strong> wordt verwezenlijkt.
+        </p>
+        <p>Uw wensen komen bij ons steeds op de eerste plaats. Neem contact op en we maken voor u een vrijblijvende offerte!</p>
+        <p><a class="btn btn--primary" href="/contact/">Contact opnemen</a></p>
+      </div>
+      <PhotoMosaic images={[fotos.aftekenen, fotos.welfselKraan, fotos.welfselStaal, fotos.metselen]} />
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="statement">
+    <Picture src={fotos.bouwterrein.src} alt="" class="statement__bg" widths={[640, 960, 1200]} sizes="100vw" formats={['avif', 'webp']} fallbackFormat="webp" />
+    <div class="container stack statement__inner">
+      <Picture src={fotos.gevelDonker.src} alt={fotos.gevelDonker.alt} class="statement__round" widths={[96, 192]} sizes="96px" formats={['avif', 'webp']} fallbackFormat="webp" />
+      <h2>Wij bouwen op traditionele wijze, en zijn tevens gespecialiseerd in het gieten van betonnen trappen en kelders.</h2>
+      <p>Onze projecten gaan van het renoveren van een woning, tot het optrekken van appartementsgebouwen.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p><span class="tag">Uw droomhuis</span></p>
+        <h2>Particulieren</h2>
+        <p>Wij realiseren jouw woning op maat van je wensen en budget, welke stijl ook.</p>
+        <p>We metselen traditioneel, voor een modernere woning werken we ook met dunbedmortel of verlijmen we de gevelstenen.</p>
+        <p><a class="btn btn--primary" href="/particulieren/">Meer informatie</a></p>
+      </div>
+      <Gallery columns={2} images={[fotos.gevelRood, fotos.betonmolen]} />
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container split split--reverse">
+      <div class="stack">
+        <p><span class="tag">Projecten</span></p>
+        <h2>Ontwikkelaars</h2>
+        <p>Voor ons is geen opdracht te groot.</p>
+        <p>We hebben ervaring in het uitvoeren van de ruwbouw voor één- en meergezinswoningen, appartementen en nieuwe woonwijken.</p>
+        <p><a class="btn btn--primary" href="/ontwikkelaars/">Meer informatie</a></p>
+      </div>
+      <Gallery columns={2} images={[fotos.wapeningWelfsels, fotos.welfselPlaatsen]} />
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .home-hero__tagline { font-family: var(--font-heading); font-size: var(--text-xl); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+
+  .statement { position: relative; isolation: isolate; overflow: hidden; color: var(--color-dark-contrast); background: var(--color-dark); }
+  .statement :global(.statement__bg) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .statement::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.35)); }
+  .statement__inner { padding-top: clamp(8rem, 20vw, 15rem); padding-bottom: var(--space-xl); max-width: var(--container-narrow); margin-inline: auto; margin-left: max(var(--gutter), (100% - var(--container-width)) / 2); }
+  .statement :global(.statement__round) { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-primary-contrast); }
+  .statement h2 { font-size: var(--text-xl); }
+
+</style>

@@ -4,37 +4,39 @@
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://example.be',
+  url: 'https://elstbouwwerken.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
-  name: 'Bedrijfsnaam',
+  previewUrl: 'https://elst-bouwwerken.nick-c6f.workers.dev',
+  name: 'Elst Bouwwerken',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Korte omschrijving van het bedrijf (± 150 tekens).',
+  description: 'Bouwbedrijf in Essen: ruwbouw van kelder tot dak voor particulieren en ontwikkelaars. Traditioneel metselwerk, gegoten betonnen trappen en kelders.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
   contact: {
-    email: 'info@example.be',
-    phone: '',
+    email: 'info@elstbouwwerken.be',
+    phone: '03 667 75 67',
     /** Laat leeg wat niet van toepassing is */
     address: {
-      street: '',
-      postalCode: '',
-      city: '',
+      street: 'Kievitstraat 2',
+      postalCode: '2910',
+      city: 'Essen',
       country: 'BE',
     },
-    vat: '', // BE0123.456.789
+    vat: 'BE0461.413.756',
   },
 
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
     { label: 'Home', href: '/' },
-    { label: 'Contact', href: '/#contact' },
+    { label: 'Particulieren', href: '/particulieren/' },
+    { label: 'Ontwikkelaars', href: '/ontwikkelaars/' },
+    { label: 'Vacatures', href: '/vacatures/' },
   ],
 
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Contacteer ons', href: '/#contact' } as { label: string; href: string } | null,
+  headerCta: { label: 'Contact', href: '/contact/' } as { label: string; href: string } | null,
 
   socials: {
     facebook: '',
@@ -45,7 +47,7 @@ export const site = {
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@example.be',
+    to: 'info@elstbouwwerken.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
@@ -56,15 +58,15 @@ export const site = {
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
      */
-    from: { email: 'website@example.be', name: 'Website' },
+    from: { email: 'info@elstbouwwerken.be', name: 'Website Elst Bouwwerken' },
     smtp: {
-      /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
-      host: 'mail.example.be',
-      /** 465 = TLS (aanbevolen), 587 = STARTTLS */
-      port: 465,
-      username: 'website@example.be',
+      /** Mail van Elst Bouwwerken staat bij Microsoft 365 (MX = outlook.com). SMTP AUTH moet aan staan voor deze mailbox. */
+      host: 'smtp.office365.com',
+      /** 465 = TLS, 587 = STARTTLS (Microsoft 365 gebruikt 587) */
+      port: 587,
+      username: 'info@elstbouwwerken.be',
       /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
-      providerName: 'MXroute',
+      providerName: 'Microsoft 365',
     },
     /**
      * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
@@ -87,7 +89,7 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-03',
+    updated: '2026-12-08',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */

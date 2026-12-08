@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import PhotoMosaic from '../components/sections/PhotoMosaic.astro';
+import { fotos } from '../lib/fotos';
+---
+
+<BaseLayout
+  title="Ontwikkelaars – ruwbouw in opdracht van derden"
+  description="Elst Bouwwerken voert de ruwbouw uit voor projecten in opdracht van derden: van kleinschalige opdrachten tot complete woonwijken."
+>
+  <PageHero
+    title="Ontwikkelaars"
+    image={fotos.bouwkraan}
+    position="50% 90%"
+    intro="ELST BOUWWERKEN staat in voor het realiseren van diverse ruwbouwprojecten, variërend van kleinschalige opdrachten tot complete woonwijken, in opdracht van derden."
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack">
+        <p><span class="tag">Ontwikkelaars</span></p>
+        <h2>Projecten voor ontwikkelaars</h2>
+        <p>
+          ELST BOUWWERKEN staat in voor het uitvoeren van de ruwbouw voor projecten, zowel kleinschalige als nieuwe
+          woonwijken in opdracht van derden.
+        </p>
+        <p>We werken nauw samen met de aangewezen architecten en werfleiders.</p>
+        <p>
+          Onze expertise en professionaliteit zijn terug te zien in het werk dat we leveren, zodat u en eventueel uw
+          potentiële klanten/kopers kunnen vertrouwen op kwalitatief hoogstaand werk.
+        </p>
+        <p><a class="btn btn--primary" href="/contact/">Contact</a></p>
+      </div>
+      <PhotoMosaic images={[fotos.meten, fotos.welfselStelling, fotos.welfselMetselwerk, fotos.wapeningWelfsels]} />
+    </div>
+  </section>
+</BaseLayout>

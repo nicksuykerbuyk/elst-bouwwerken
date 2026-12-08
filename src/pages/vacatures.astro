@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { fotos } from '../lib/fotos';
+---
+
+<BaseLayout
+  title="Vacatures"
+  description="Elst Bouwwerken is regelmatig op zoek naar gemotiveerd personeel. Steek jij graag de handen uit de mouwen? Neem contact op."
+>
+  <PageHero
+    title="Vacatures"
+    image={fotos.gevelRood}
+    intro="Wij zijn regelmatig op zoek naar gemotiveerd personeel. Steek jij graag de handen uit de mouwen en ben je op zoek naar een uitdaging? Neem dan snel contact op. Wie weet ben jij wel de persoon die we zoeken om ons team te versterken!"
+  />
+
+  <section class="section">
+    <div class="container container--narrow stack">
+      <h2>Momenteel zijn er geen vacatures</h2>
+      <p>Momenteel hebben wij geen openstaande vacatures.</p>
+    </div>
+  </section>
+</BaseLayout>
