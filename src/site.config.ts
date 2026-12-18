@@ -50,6 +50,8 @@ export const site = {
    */
   analytics: {
     ga4Id: '',
+    /** Meta-pixel-id. Ook de CSP in public/_headers aanvullen (zie CookieBanner.astro). */
+    metaPixelId: '',
   },
 
   /**
@@ -59,6 +61,8 @@ export const site = {
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
     updated: '2026-12-08',
+    /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
+    embeds: [] as ('youtube' | 'maps')[],
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */
     extraProcessors: [] as { name: string; purpose: string; url: string }[],
   },
